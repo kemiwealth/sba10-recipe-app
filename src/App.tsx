@@ -1,21 +1,22 @@
-import { Route, Routes } from 'react-router-dom'
-import './App.css'
-import HomePage from './pages/HomePage'
-import CategoryPage from './pages/CategoryPage'
+import { Routes, Route } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import RecipesPages from "./pages/RecipesPages";
+import RecipeDetails from "./pages/RecipeDetails";
+import FavoritesPage from "./pages/FavoritesPage";
+import Search from "./pages/Search";
+import NavBar from "./components/NavBar";
 
-function App() {
-
-
+export default function App() {
   return (
     <>
-      <h1>Recipes App</h1> 
-
+      <NavBar />
       <Routes>
-        <Route path='/' element={<HomePage />} />  
-        <Route path='/category/:categoryName' element={<CategoryPage />} />  
-      </Routes>     
+        <Route path="/" element={<HomePage />} />
+        <Route path="/category/:name" element={<RecipesPages />} />
+        <Route path="/recipe/:id" element={<RecipeDetails />} />
+        <Route path="/favorites" element={<FavoritesPage />} />
+        <Route path="/search/:query" element={<Search />} />
+      </Routes>
     </>
-  )
+  );
 }
-
-export default App

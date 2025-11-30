@@ -1,42 +1,18 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useCategories } from "../custom_hooks/useCategories";
+import CategoryCard from "../components/CategoryCard";
 
-function HomePage() {
-  const [categories, setCategories] = useState(null);
+export default function HomePage() {
+  const { categories, loading, error } = useCategories();
 
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const response = await fetch(
-          "https://www.themealdb.com/api/json/v1/1/categories.php",
-        );
-        const data = await response.json();
-        console.log(data);
-
-        setCategories(data.categories);        
-      } catch (error) {
-        console.error(error.message);
-      }
-    };
-
-    fetchCategories()
-  }, []);
+  if (loading) return <p className="text-white p-6">Loading categories...</p>;
+  if (error) return <p className="text-white p-6">{error}</p>;
 
   return (
-    <main>
-      <h2>Home page</h2>
-
-      {categories && categories.map(category => (
-        <Link to={`/category/${category.strCategory}`} key={category.idCategory}>
-            <img 
-            src={category.strCategoryThumb} 
-            alt={`Image of ${category.strCategory} category`}/>
-
-            <h3>{category.strCategory}</h3>
-        </Link>
-      ))}
-    </main>
+    <div className="p-6 bg-gray-900 min-h-screen">
+      <h1 className="text-3xl font-bold text-white mb-6">Recipe Categories</h1>
+      <div className="flex flex-wrap gap-6">
+        {categories.map((cat) => <CategoryCard key={cat.idCategory} category={cat} />)}
+      </div>
+    </div>
   );
 }
-
-export default HomePage;
